@@ -131,17 +131,24 @@ const DATOS = {
     if (await copiar()) { marcar($('bCopiar'), '✓ Alias copiado'); toast('Alias copiado. Abrí tu app, entrá a Transferir y pegalo.'); }
     else toast('No se pudo copiar: anotá el alias ' + D.alias);
   };
+  /* Android (Chrome) no abre "mercadopago://" desde una página: hay que pedir la app por su nombre de paquete.
+     iPhone sí acepta mercadopago://  */
+  const ANDROID = /android/i.test(navigator.userAgent);
+  const URL_MP = ANDROID
+    ? 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mercadopago.wallet;end'
+    : 'mercadopago://';
   $('bMP').onclick = async () => {
     const ok = await copiar();
     marcar($('bMP'), ok ? '✓ Alias copiado · abriendo…' : 'Abriendo Mercado Pago…');
     toast(ok ? 'Alias copiado. En Mercado Pago: Transferir → pegá el alias.' : 'Anotá el alias: ' + D.alias);
+    let seFue = false;
+    const salir = () => { if (document.visibilityState === 'hidden') seFue = true; };
+    document.addEventListener('visibilitychange', salir);
+    location.href = URL_MP;                      // enseguida, mientras dura el toque
     setTimeout(() => {
-      const antes = Date.now();
-      location.href = 'mercadopago://';
-      setTimeout(() => {                         // si no tiene la app instalada, no se fue de la página
-        if (Date.now() - antes < 2500 && document.visibilityState === 'visible') toast('No encontramos Mercado Pago: abrí tu app de banco y pegá el alias.');
-      }, 1800);
-    }, 350);
+      document.removeEventListener('visibilitychange', salir);
+      if (!seFue && document.visibilityState === 'visible') toast('Si no se abrió Mercado Pago, abrí tu app y pegá el alias (ya está copiado).');
+    }, 2500);
   };
 })();
 </script>
