@@ -1,0 +1,23 @@
+PÁGINA DE PAGO CON ALIAS + RESEÑAS DE GOOGLE · Farmacia Roma
+
+1) CARGAR LOS DATOS
+   Abrí index.html con el Bloc de notas. Arriba de todo está "DATOS DE LA FARMACIA":
+   alias, titular (como aparece al transferir), banco y CUIT (opcionales) y el link de reseñas.
+   Guardá. No toques nada más.
+
+2) RESEÑAS DE GOOGLE
+   - El link se saca del Perfil de Empresa de Google de la farmacia: buscá "Farmacia Roma" en Google
+     estando logueado con la cuenta del negocio → "Pedir reseñas" → "Copiar enlace"
+     (queda algo como https://g.page/r/XXXXXXXX/review). Pegalo en linkResena.
+   - Para APAGAR las reseñas: mostrarResena: false  (queda sólo lo del alias).
+     Si linkResena está vacío tampoco se muestra.
+
+3) PUBLICAR EN GITHUB (igual que las otras apps)
+   Repositorio nuevo, por ejemplo "pago-roma" → subir index.html y logo.png → Settings → Pages → rama main.
+   Queda en https://rofac.github.io/pago-roma/
+
+4) QR Y NFC
+   - QR: cualquier generador de QR con la dirección de arriba (o pedímelo y te armo la placa para imprimir).
+   - NFC: stickers NTAG213 o NTAG215. App gratis "NFC Tools" → Escribir → Agregar un registro → URL →
+     pegar la dirección → Escribir y apoyar el sticker en el celu.
+   - Si cambiás el alias, NO hace falta reimprimir nada: se cambia en index.html y se vuelve a subir.
