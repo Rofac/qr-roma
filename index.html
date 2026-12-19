@@ -18,6 +18,10 @@ const DATOS = {
   banco:    "Mercado Pago",              // ← opcional: "Mercado Pago", "Banco del Chaco"…
   cuit:     "33-71797264-9",             // ← opcional
   cvu:      "0000003100074752005099",    // ← opcional: se puede copiar también el CVU
+  /* Link de Mercado Pago que abre "Ingresá el monto" con la cuenta ya cargada.
+     Se saca en Mercado Pago → Ingresar dinero → Datos de tu cuenta → Compartir
+     (empieza con https://852u.adj.st/mplayer/send_money_redirector?user_id=...). Vacío = sólo abre la app. */
+  linkMP:   "https://mpago.la/1mjXjeP",
 
   /* Reseñas de Google: para APAGARLAS poné  false  (queda sólo lo del alias) */
   mostrarResena: true,
@@ -138,6 +142,12 @@ const DATOS = {
     ? 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mercadopago.wallet;end'
     : 'mercadopago://';
   $('bMP').onclick = async () => {
+    if (D.linkMP) {                              // abre directo "Ingresá el monto" con la cuenta de la farmacia
+      copiar();                                  // el alias queda copiado igual, por si acaso
+      marcar($('bMP'), 'Abriendo Mercado Pago…');
+      location.href = D.linkMP;
+      return;
+    }
     const ok = await copiar();
     marcar($('bMP'), ok ? '✓ Alias copiado · abriendo…' : 'Abriendo Mercado Pago…');
     toast(ok ? 'Alias copiado. En Mercado Pago: Transferir → pegá el alias.' : 'Anotá el alias: ' + D.alias);
